@@ -1,10 +1,16 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreDisplay = document.getElementById('score');
+const highScoreDisplay = document.getElementById('highScore');
+const highScoreNameDisplay = document.getElementById('highScoreName');
+const highScoreEntry = document.getElementById('highScoreEntry');
+const highScoreNameInput = document.getElementById('highScoreNameInput');
 const gameOverDiv = document.getElementById('gameOver');
 const restartBtn = document.getElementById('restartBtn');
 const playAgainBtn = document.getElementById('playAgainBtn');
 
+const highScoreStorageKey = 'snakeGameHighScore';
+const highScoreNameStorageKey = 'snakeGameHighScoreName';
 const box = 10;
 const canvasSize = 400;
 
@@ -13,6 +19,29 @@ let direction;
 let food;
 let score;
 let game = null;
+let highScore = Number(localStorage.getItem(highScoreStorageKey)) || 0;
+let highScoreName = localStorage.getItem(highScoreNameStorageKey) || '';
+
+function updateHighScoreDisplay() {
+  highScoreDisplay.textContent = highScore;
+  highScoreNameDisplay.textContent = highScoreName ? ` by ${highScoreName}` : '';
+}
+
+function requestHighScoreName() {
+  highScoreNameInput.value = '';
+  highScoreEntry.classList.remove('hidden');
+  highScoreNameInput.focus();
+}
+
+function saveHighScoreName(event) {
+  event.preventDefault();
+  highScore = score;
+  highScoreName = highScoreNameInput.value.trim() || 'Anonymous';
+  localStorage.setItem(highScoreStorageKey, String(highScore));
+  localStorage.setItem(highScoreNameStorageKey, highScoreName);
+  updateHighScoreDisplay();
+  highScoreEntry.classList.add('hidden');
+}
 
 function initGame() {
   snake = [{ x: 5 * box, y: 5 * box }];
@@ -21,6 +50,7 @@ function initGame() {
   score = 0;
   scoreDisplay.textContent = score;
   gameOverDiv.classList.add('hidden');
+  highScoreEntry.classList.add('hidden');
   if (game) clearInterval(game);
   game = setInterval(draw, 100);
 }
@@ -65,6 +95,7 @@ function draw() {
     clearInterval(game);
     game = null;
     gameOverDiv.classList.remove('hidden');
+    if (score > highScore) requestHighScoreName();
     return;
   }
 
@@ -104,5 +135,7 @@ function restartGame() {
 document.addEventListener('keydown', changeDirection);
 restartBtn.addEventListener('click', restartGame);
 playAgainBtn.addEventListener('click', restartGame);
+highScoreEntry.addEventListener('submit', saveHighScoreName);
 
 initGame(); // initialize on page load
+updateHighScoreDisplay();

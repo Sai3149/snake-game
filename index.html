@@ -14,9 +14,17 @@
     <div class="info">
       <span>Score: <span id="score">0
       </span></span>
+      <span>High Score: <span id="highScore">0</span>
+        <span id="highScoreName"></span>
+      </span>
       <button id="restartBtn">Restart
       </button>
     </div>
+    <form id="highScoreEntry" class="high-score-entry hidden">
+      <label for="highScoreNameInput">New high score! Enter your name:</label>
+      <input id="highScoreNameInput" type="text" maxlength="24" required />
+      <button type="submit">Save</button>
+    </form>
     <div id="gameOver" class="hidden">
       <p>Game Over!</p>
       <button id="playAgainBtn">Play 

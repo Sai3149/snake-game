@@ -26,6 +26,15 @@ canvas {
   margin-top: 10px;
 }
 
+.high-score-entry {
+  margin-top: 16px;
+}
+
+.high-score-entry input {
+  margin-left: 8px;
+  padding: 6px;
+}
+
 #gameOver {
   margin-top: 20px;
 }
